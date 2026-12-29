@@ -1,0 +1,53 @@
+name: Package Astra 3.0.0
+on:
+  push:
+    branches: [release/astra-3.0.0]
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify source
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+      - name: Prepare verified dependencies
+        run: |
+          mkdir -p input/winaddon input/node_modules/sherpa-onnx-node
+          cd input
+          curl -fsSL --retry 3 https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-win32-x64.zip -o win.zip
+          curl -fsSL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_1.tar.bz2 -o voice.tar.bz2
+          curl -fsSL --retry 3 https://registry.npmjs.org/sherpa-onnx-node/-/sherpa-onnx-node-2.0.4.tgz -o js.tgz
+          curl -fsSL --retry 3 https://registry.npmjs.org/sherpa-onnx-win-x64/-/sherpa-onnx-win-x64-2.0.4.tgz -o native.tgz
+          sha256sum -c <<'SUMS'
+          995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3  win.zip
+          6875844c082121da6e448dcb1e7f22f579042589e48611907a7d4913e88bed62  voice.tar.bz2
+          0e843137db4beaf61519041dbb3e319055e1c5e6f89f89f47fe69f8f3a806c8a  js.tgz
+          c06fd841b2b3c62b2c4f31b47a5262c4924d30872c2f4b6ba415f8cc40e44cee  native.tgz
+          SUMS
+          unzip -q win.zip -d win
+          tar xjf voice.tar.bz2
+          tar xzf js.tgz --strip-components=1 -C node_modules/sherpa-onnx-node
+          tar xzf native.tgz -C winaddon
+      - name: Build and verify runtime
+        run: |
+          node package-win.mjs input Astra
+          sha256sum --quiet -c runtime.sha256
+          zip -q -r -1 Astra-Host-Windows.zip Astra
+          unzip -tq Astra-Host-Windows.zip
+          cp desktop/Guide.txt Astra-Guide.txt
+          sha256sum Astra-Host-Windows.zip Astra-Guide.txt | tee SHA256SUMS.txt
+      - name: Attach verified files to draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/zhu620123/ai-chat/releases/502550173 --jq '.draft')" = true
+          gh release upload v3.0.0 Astra-Host-Windows.zip Astra-Guide.txt SHA256SUMS.txt
