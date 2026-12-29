@@ -1,0 +1,14 @@
+星澜 3.1 使用 ZipVoice-Distill 预训练模型进行本地语音合成。仅限非商业用途。
+ZipVoice: Fast and High-Quality Zero-Shot Text-to-Speech with Flow Matching
+Han Zhu, Wei Kang, Yao Guo, Fangjun Kuang, Zhaoqing Li, Weiji Zhuang, Long Lin, Daniel Povey (2025).
+https://github.com/k2-fsa/ZipVoice
+https://huggingface.co/k2-fsa/ZipVoice#4-license
+Code under Apache 2.0. Pretrained model under CC BY-NC per the authors, owing to the Emilia training dataset.
+https://creativecommons.org/licenses/by-nc/4.0/
+ONNX export and lexicon from k2-fsa/sherpa-onnx, redistributed without modification.
+https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-zipvoice-distill-fp32-zh-en-emilia.tar.bz2
+Vocos 24 kHz by Charactr Inc. MIT license in Vocos-LICENSE.txt.
+https://github.com/gemelo-ai/vocos
+https://github.com/k2-fsa/sherpa-onnx/releases/download/vocoder-models/vocos_24khz.onnx
+star.wav is the opening excerpt of the project's original synthetic host voice, resampled to 24 kHz.
+No third-party demo speaker recordings are bundled.

@@ -24,7 +24,7 @@
   <div class="frame">
    <div class="stage"><canvas id="actor" aria-label="点击星澜朗读下一段"></canvas><span class="badge"><b></b><span id="badge">载入中</span></span><div class="scale"><button id="larger" aria-label="放大" data-i="plus"></button><button id="smaller" aria-label="缩小" data-i="minus"></button></div></div>
    <div class="sound">
-    <div class="head"><h2>声音</h2><button id="test" class="link"><i data-i="headphones"></i>试听</button></div>
+    <div class="head"><h2>声音</h2><div class="row"><button id="retake" class="link" title="重新合成并保存选中段落的读法" hidden><i data-i="refresh-cw"></i>重合成</button><button id="test" class="link"><i data-i="headphones"></i>试听</button></div></div>
     <select aria-label="选择音色" id="voice"></select>
     <label>语速<input type="range" id="rate" min=".8" max="1.25" step=".05"><output id="speed"></output></label>
     <button id="warm"><i data-i="audio-waveform"></i><span>提前合成全部</span></button>

@@ -1,20 +1,26 @@
+import {spoken} from './mandarin.mjs'
 import {actions,expressions,cues,mood} from '../cues.mjs'
 export const splitScript=text=>text.trim().split(/(?:\r?\n[ \t]*){2,}|(?:^|\r?\n)[ \t]*---[ \t]*(?=\r?\n|$)|【等回答】/).map(s=>s.trim()).filter(Boolean)
-export function plan(script){
+export function plan(script,natural=false){
+ const limit=natural?40:72
  const parts=[]
  let tags=[]
  const add=(raw,pause)=>{
-  let text=raw.trim()
+  let text=natural?spoken(raw):raw.trim()
+  if(natural&&!/[\p{L}\p{N}]/u.test(text))text=''
   while(text){
    let end=text.length
-   if(end>72){
-    const range=text.slice(0,72)
+   if(end>limit){
+    const range=text.slice(0,limit)
     const best=[...range.matchAll(/[。！？!?；;]/gu)].pop()||[...range.matchAll(/[，、,:：\s]/gu)].pop()
-    end=best&&best.index>12?best.index+1:72
+    end=best&&best.index>12?best.index+1:limit
     if(/[\uD800-\uDBFF]/.test(text[end-1]))end--
    }
    const line=text.slice(0,end).trim()
-   if(line)parts.push({text:line,tags,pause:0})
+   if(line){
+    const continuation=text.length>end
+    parts.push({text:natural&& !/[。？！!?，,；;：:… .]$/.test(line)?line+(continuation?'，':'。'):line,tags,pause:0})
+   }
    text=text.slice(end).trimStart()
    tags=[]
   }
@@ -44,7 +50,7 @@ export function movement(part,i){
  }
  return {expression,action}
 }
-export function nextIndex(lines,from){
- const index=lines.findIndex((line,i)=>i>=from&&line.trim()&&plan(line).some(p=>p.text))
+export function nextIndex(lines,from,natural=false){
+ const index=lines.findIndex((line,i)=>i>=from&&line.trim()&&plan(line,natural).some(p=>p.text))
  return index<0?lines.length:index
 }

@@ -12,7 +12,7 @@ const send=(window,k,value)=>{if(window&&!window.isDestroyed())window.webContent
 const command=a=>a==='return'?restore():send(desk,'action',a)
 const bound=(n,min,max)=>Math.min(max,Math.max(min,n))
 function requestVoice({text,sid,rate}){
- if(typeof text!=='string'||text.length>256||![3,12,24].includes(sid)||!Number.isFinite(rate)||rate<.7||rate>1.4)throw Error('Invalid input')
+ if(typeof text!=='string'||text.length>256||![3,12,24,31].includes(sid)||!Number.isFinite(rate)||rate<.7||rate>1.4)throw Error('Invalid input')
  if(!engine){
   engine=utilityProcess.fork(path.join(__dirname,'tts.cjs'),[],{cwd:path.join(__dirname,'kokoro'),serviceName:'Astra Speech'})
   engine.on('message',r=>{

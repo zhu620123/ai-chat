@@ -1,3 +1,4 @@
+import {HOST} from './mandarin.mjs'
 import {plan,movement} from './segments.mjs'
 const native=window.astra
 const rate=native?24000:22050
@@ -59,11 +60,11 @@ function trim(samples){
  return cut
 }
 const running=new Map()
-function phrase(text,voice,speed){
+function phrase(text,voice,speed,retake){
  const key=cacheKey(text,voice,speed)
  if(running.has(key))return running.get(key)
  const result=(async()=>{
-  let value=clips.get(key)||await read(key)
+  let value=!retake&&(clips.get(key)||await read(key))
   if(!value){
    const result=await generate(text,voice,speed)
    if(result.error)throw Error(result.error)
@@ -75,16 +76,34 @@ function phrase(text,voice,speed){
  running.set(key,result)
  return result
 }
-export async function prepare(text,voice,speed,live=()=>true){
- const pieces=plan(text),chunks=[],marks=[]
+export async function cached(text,voice,speed){
+ const speech=plan(text,voice===HOST).filter(p=>p.text)
+ if(!speech.length)return false
+ for(const part of speech){
+  const key=cacheKey(part.text,voice,speed)
+  if(!clips.has(key)){
+   try{
+    const table=(await storage()).transaction('audio').objectStore('audio')
+    if(!await request(table.count(key)))return false
+   }catch{return false}
+  }
+ }
+ return true
+}
+export async function prepare(text,voice,speed,live=()=>true,retake=false){
+ const pieces=plan(text,voice===HOST),chunks=[],marks=[]
  let length=0
  for(const [i,p] of pieces.entries()){
   if(!live())return null
   const prev=pieces[i-1]
-  if(p.text&&prev?.text)length+=Math.floor(rate*(/[。？！!?]$/.test(prev.text)?.20:.11))
+  if(p.text&&prev?.text){
+   const full=/[。？！!?]$/.test(prev.text)
+   const gap=voice===HOST?(full?.26:.10)/speed:(full?.20:.11)
+   length+=Math.round(rate*gap)
+  }
   if(p.text||p.tags.length)marks.push({time:length/rate,...movement(p,i)})
   if(p.pause){length+=Math.floor(rate*p.pause);continue}
-  const samples=await phrase(p.text,voice,speed)
+  const samples=await phrase(p.text,voice,speed,retake)
   chunks.push({samples,offset:length})
   length+=samples.length
  }

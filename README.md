@@ -2,11 +2,23 @@
 
 这是一份个人非商业使用的非官方 GPT 龙娘同人作品。星澜是我给这个舞台取的主持名。提供 Windows 悬浮主持人和网页版排练台，均无需注册或 API 密钥。它可以由你操控或按稿播报，没有接入聊天模型，也不会自动向直播平台推流。
 
-**[下载 Windows 免安装包](https://github.com/zhu620123/ai-chat/releases/download/v3.0.0/Astra-Host-Windows.zip)** · [发行说明与校验文件](https://github.com/zhu620123/ai-chat/releases/tag/v3.0.0) · [使用指南](desktop/Guide.txt) · [桌面版构建](desktop/BUILD.md)
+**[下载 Windows 免安装包](https://github.com/zhu620123/ai-chat/releases/download/v3.1.0/Astra-Host-Windows.zip)** · [发行说明与校验文件](https://github.com/zhu620123/ai-chat/releases/tag/v3.1.0) · [使用指南](desktop/Guide.txt) · [桌面版构建](desktop/BUILD.md)
 
-Windows 10/11 x64，约 508 MiB。安装包未签名。请完整解压并保留所有文件，双击 `Astra.exe`。GitHub 自动生成的 Source code 压缩包只包含源码和项目资源。
+Windows 10/11 x64，约 1 GiB。安装包未签名。请完整解压并保留所有文件，双击 `Astra.exe`。GitHub 自动生成的 Source code 压缩包只包含源码和项目资源。
 
 角色原案 [ZipZipPipe](https://www.pixiv.net/artworks/148186519)，模型 [Sonata1015](https://github.com/Sonata1015/aigirls-live2d-usmodels/tree/main/characters/astra)。[角色许可](public/astra/LICENSE.md)要求保留署名，仅限个人非商业使用。[AGPL-3.0](vendor/LICENSE) 适用于程序代码。
+
+## 3.1 · 星澜自然主持
+
+[试听晚会开场](https://github.com/zhu620123/ai-chat/releases/download/v3.1.0/Astra-Voice-Demo.wav)　·　[语音来源及许可](desktop/ZipVoice-NOTICE.txt)
+
+Windows 版新增「星澜 · 自然主持（离线）」，用 [ZipVoice-Distill](https://github.com/k2-fsa/ZipVoice) 和 Vocos 在电脑上合成，参考星澜原先的虚构开场白。新版首次启动默认启用，旧版三个音色仍然可选。网页排练版仍使用小雅。
+
+1. 先导出一份重要台本。解压新版到单独的文件夹，打开 Astra.exe。
+2. 选中一段台词，点「试听」。语速从 1.00 × 开始。想换语气，读完后点「重合成」。相同的句子共用缓存。
+3. 首次合成会比较慢。演示前点「提前合成全部」，检查已备好段数，逐段试听人名、数字及英文缩写。台词和语音均保存在本机。
+
+预训练模型按 CC BY-NC 提供，限署名、非商业使用。示例使用本项目合成音色，未使用第三方示例说话人录音。
 
 ## 3.0 · 单击分段悬浮主持
 

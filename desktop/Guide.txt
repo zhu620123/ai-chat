@@ -1,4 +1,9 @@
-星澜 3.0  |  Windows 10 / 11 x64  |  悬浮主持人
+星澜 3.1  |  Windows 10 / 11 x64  |  悬浮主持人
+
+新版声音
+首次使用 3.1 默认选择「星澜 · 自然主持（离线）」。升级前请导出重要台本，解压到新目录后打开新版 Astra.exe。原音色清澈、轻快、沉静仍可选。自然声使用星澜原有的虚构开场白作为参考。台词只在本机处理，不需要联网或账号。
+点台词右上角的播放图标试听。想换一种语气，等这一段读完后点「重合成」，会重新生成选中段落并替换缓存。相同句子会共用录音。语速建议从 1.00 × 开始。改变音色或语速后请重新预合成，上台前检查已备好段数。
+初次合成可能比实际朗读耗时更长。自然声有时会产生呼吸声、错音或漏字，建议逐段试听。人名和多音字可改用同音字，外语缩写可写成希望读出的中文。用逗号短停、句号收尾、【停顿】留出约一秒。临时改稿时间不够时可以选清澈、轻快或沉静。
 
 快速上台
 1. 先完整解压到一个本机文件夹，例如 D:\Astra。打开 Astra.exe，保留旁边的文件与 resources 文件夹。无需安装 Python、Node.js、额外音色或 PowerPoint 插件。
@@ -34,7 +39,9 @@ F10    返回台本
 模型 Sonata1015 https://github.com/Sonata1015/aigirls-live2d-usmodels/tree/main/characters/astra
 保留原模型、绑定、贴图，新增悬浮操作、分段语音、表情和动作控制。详见 resources/app/astra/LICENSE.md 。
 渲染基于 LangCore Live2D Studio 的开源模块，源码和 GNU AGPL-3.0 见 resources/app/source.zip 和 AGPL.txt 。
-桌面语音为 Kokoro-82M v1.1-zh 的三个普通话合成音色，通过 sherpa-onnx 和 ONNX Runtime 在本机合成，与此前的开场白和网页试听音色不同。
+自然主持基于 k2-fsa/ZipVoice-Distill，预训练模型限署名非商业使用，声码器为 Vocos。参考声音截自星澜的合成开场白。详见 resources/app/zipvoice/ZipVoice-NOTICE.txt 和 Vocos-LICENSE.txt。
+https://github.com/k2-fsa/ZipVoice
+其余三个普通话音色使用 Kokoro-82M v1.1-zh。桌面版通过 sherpa-onnx 和 ONNX Runtime 在本机合成。
 模型 https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh
 模型包 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_1.tar.bz2
 程序包包含 Electron、Chromium、Lucide、sherpa-onnx、ONNX Runtime，相关许可随程序附带。应用为未签名的本地构建。

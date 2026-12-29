@@ -108,3 +108,6 @@ body.overlay #actor{cursor:pointer}
 body.rehearse{height:100dvh;overflow:hidden}
 .rehearse .stage{background:white}
 .rehearse #actor{inset:auto 1vw 0 auto;width:min(82vw,480px);height:min(86vh,600px)}
+
+#retake[hidden]{display:none}
+#warm.preparing{background:var(--soft);color:var(--purple)}

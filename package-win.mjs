@@ -21,8 +21,8 @@ for(const e of pe.Resource.IconGroupEntry.fromEntries(res.entries)){
  pe.Resource.IconGroupEntry.replaceIconsForResource(res.entries,e.id,e.lang,ico.icons.map(i=>i.data))
 }
 for(const v of pe.Resource.VersionInfo.fromEntries(res.entries)){
- v.setFileVersion(3,0,0,0,1033)
- v.setProductVersion(3,0,0,0,1033)
+ v.setFileVersion(3,1,0,0,1033)
+ v.setProductVersion(3,1,0,0,1033)
  v.setStringValues({lang:1033,codepage:1200},{FileDescription:'星澜 · 悬浮主持台',ProductName:'Astra Host',InternalName:'Astra',OriginalFilename:'Astra.exe',CompanyName:'Astra Host'})
  v.outputToResourceEntries(res.entries)
 }
@@ -35,6 +35,10 @@ copy('vendor/LICENSE',app+'/AGPL.txt')
 copy('node_modules/lucide-static/LICENSE',app+'/Lucide.txt')
 copy(src+'/node_modules/sherpa-onnx-node',app+'/node_modules/sherpa-onnx-node')
 copy(src+'/winaddon/package',app+'/node_modules/sherpa-onnx-win-x64')
+const zipvoice=src+'/sherpa-onnx-zipvoice-distill-fp32-zh-en-emilia/'
+for(const f of ['encoder.onnx','decoder.onnx','lexicon.txt','tokens.txt'])copy(zipvoice+f,app+'/zipvoice/'+f)
+copy(src+'/vocos_24khz.onnx',app+'/zipvoice/vocos_24khz.onnx')
+for(const f of ['star.wav','Vocos-LICENSE.txt','ZipVoice-NOTICE.txt'])copy('desktop/'+f,app+'/zipvoice/'+f)
 for(const f of ['LICENSE','README.md','model.onnx','tokens.txt','voices.bin','lexicon-zh.txt','lexicon-us-en.txt','number-zh.fst','phone-zh.fst','date-zh.fst']){
  copy(src+'/kokoro-multi-lang-v1_1/'+f,app+'/kokoro/'+f)
 }

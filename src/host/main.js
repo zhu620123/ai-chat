@@ -1,7 +1,8 @@
+import {HOST} from './mandarin.mjs'
 import {initActor,stage,perform,clamp} from '../actor'
 import {expressions,actions} from '../cues.mjs'
 import {nextIndex,splitScript,plan} from './segments.mjs'
-import {player,prepare,erase} from './voice'
+import {player,prepare,erase,cached} from './voice'
 const $=id=>document.getElementById(id)
 const api=window.astra,canvas=$('actor'),body=document.body
 const floating=!!api&&location.search.includes('overlay=1')
@@ -9,7 +10,7 @@ const key='astra:host:3'
 const example=['【点头】大家好，我是星澜。欢迎来到今天的分享！','【看屏幕】请看这张图。你觉得，接下来会发生什么？','【星星眼】谢谢大家的回答！接下来，就让我们一起揭晓答案吧。']
 let lines=example.slice(),next=0,last=-1,selected=0,size=400,ready=false,working=false,preparing=false
 let timer,token=0,revision=0,activity='idle',current=-1,active=false,lip=null,lastFrame=0
-let speed=1,sid=api?12:0
+let speed=1,sid=api?HOST:0
 const available=new Set()
 const sound=player(cue,finish)
 function toast(text){$('toast').hidden=false;$('toast').textContent=text;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3800)}
@@ -69,7 +70,7 @@ function overlay(){
 }
 function persist(){
  try{
-  localStorage.setItem(key,JSON.stringify({lines,sid,speed,size}))
+  localStorage.setItem(key,JSON.stringify({lines,sid,speed,size,voiceVersion:1}))
   $('saved').textContent='已存本机'
  }catch{$('saved').textContent='请导出保存'}
 }
@@ -78,15 +79,23 @@ function recover(){
   const s=JSON.parse(localStorage.getItem(key))
   if(s&&s.lines.length&&s.lines.every(x=>typeof x==='string')){
    lines=s.lines
-   sid=api&&[3,12,24].includes(s.sid)?s.sid:sid
+   sid=api&&s.voiceVersion===1&&[HOST,3,12,24].includes(s.sid)?s.sid:sid
    speed=clamp(+s.speed||1,.8,1.25)
    size=clamp(+s.size||400,190,850)
   }
  }catch{}
 }
+async function restoreReady(){
+ const id=revision
+ for(const text of new Set(lines)){
+  if(id!==revision)return
+  if(await cached(text,sid,speed)&&id===revision)available.add(text)
+ }
+ if(id===revision)update()
+}
 function update(){
  const count=lines.length
- const idx=nextIndex(lines,next)
+ const idx=nextIndex(lines,next,sid===HOST)
  const playing=activity==='playing'
  const busy=activity!=='idle'
  const paused=activity==='paused'
@@ -101,10 +110,18 @@ function update(){
  $('replay').disabled=last<0
  $('next').disabled=idx===count
  $('next').querySelector('span').textContent=idx===count?'播完了':next===0?'播放第一段':'播放下一段'
- const n=lines.filter(s=>available.has(s)).length
- $('warm').querySelector('span').textContent=preparing?'取消合成 · '+n+' / '+count:'提前合成全部'
- $('warmHint').textContent=n?'已备好 '+n+' / '+count+' 段 · 现场可直接播放':'提前合成后，现场点击就能播。'
+ const all=lines.filter(s=>plan(s,sid===HOST).some(p=>p.text))
+ const n=all.filter(s=>available.has(s)).length
+ const total=all.length
+ $('warm').disabled=!total
+ $('warm').classList.toggle('preparing',preparing)
+ $('warm').querySelector('span').textContent=preparing?'取消合成 · '+n+' / '+total:'提前合成全部'
+ $('warmHint').textContent=preparing?'本机合成中，请稍候 · 可随时取消':
+  n?'已备好 '+n+' / '+total+' 段'+(n===total?' · 现场可直接播放':' · 继续合成剩余台词'):
+  sid===HOST?'自然声首次合成较慢，建议上台前提前合成。':'提前合成后，现场点击就能播。'
  $('test').disabled=!lines[selected]?.trim()
+ $('retake').hidden=sid!==HOST
+ $('retake').disabled=busy||preparing||!available.has(lines[selected])
  for(const [i,card] of Array.from($('cards').children).entries()){
   const here=busy?i===current:i===idx
   card.classList.toggle('active',here)
@@ -133,8 +150,9 @@ function scroll(i){
  const card=$('cards').children[i]
  if(card)card.scrollIntoView({block:'nearest',behavior:'smooth'})
 }
-async function play(i,advance=false){
- if(i<0||i>=lines.length||!plan(lines[i]).some(x=>x.text))return toast('请先输入这段台词')
+async function play(i,advance=false,retake=false){
+ if(!advance)selected=i
+ if(i<0||i>=lines.length||!plan(lines[i],sid===HOST).some(x=>x.text))return toast('请先输入这段台词')
  finish()
  sound.unlock()
  current=i
@@ -143,7 +161,7 @@ async function play(i,advance=false){
  activity='waiting'
  update();scroll(i)
  try{
-  const result=await prepare(lines[i],sid,speed,()=>token===call)
+  const result=await prepare(lines[i],sid,speed,()=>token===call,retake)
   if(token!==call)return
   available.add(lines[i])
   sound.play(result);activity='playing';update()
@@ -162,7 +180,7 @@ function action(type){
   const t=performance.now()
   if(t-when<280)return
   when=t
-  const i=nextIndex(lines,next)
+  const i=nextIndex(lines,next,sid===HOST)
   if(i<lines.length)play(i,true)
   else if(activity==='idle'){perform(1);api?.pose({expression:8,action:1});toast('已到末尾，请先重置')}
  }else if(type==='stop')finish()
@@ -185,7 +203,7 @@ async function warm(){
  try{
   for(const text of lines){
    if(id!==revision)return
-   if(!plan(text).some(p=>p.text))continue
+   if(!plan(text,sid===HOST).some(p=>p.text))continue
    await prepare(text,sid,speed,()=>id===revision)
    if(id!==revision)return
    available.add(text);update()
@@ -268,7 +286,7 @@ function bulk(value=''){
  }
 }
 function help(){
- popup('如何使用星澜','<p>每张卡片对应一次点击。点击编号指定下一段。按 Ctrl + Enter 在光标处分段。台本暂存于这台设备，建议再保存一份 TXT。</p><p>上台前先提前合成全部语音。悬浮后可拖动角色、滚轮缩放，右键打开菜单。点击星澜或按 F8 说下一段，正在说话时会切到新段。F7 重播，F9 暂停或继续，F10 返回编辑。</p><p>桌面版可悬浮在 PowerPoint 上，网页版仅能在当前页面排练。编辑器里的格子表示透明区域，不会出现在悬浮窗口。</p><p>星澜 · 仅限个人非商业使用。原案 ZipZipPipe，模型 Sonata1015，渲染使用 LangCore。源码及许可随安装包提供。</p><div class="row"><button id="clearAudio">清除语音缓存</button><button id="ok" class="primary">知道了</button></div>')
+ popup('如何使用星澜','<p>桌面版的「星澜 · 自然主持」用 ZipVoice 在本机生成，适合提前排练。选中一段后点试听，建议先试 1.00 ×。如果某段语气不合适，点「重合成」重新生成并替换这一段的缓存，相同句子共用缓存。更改音色或语速后请重新合成。上台前检查人名、数字和多音字。</p><p>每张卡片对应一次点击。点击编号指定下一段。按 Ctrl + Enter 在光标处分段。台本暂存于这台设备，建议再保存一份 TXT。</p><p>上台前先提前合成全部语音。悬浮后可拖动角色、滚轮缩放，右键打开菜单。点击星澜或按 F8 说下一段，正在说话时会切到新段。F7 重播，F9 暂停或继续，F10 返回编辑。</p><p>桌面版可悬浮在 PowerPoint 上，网页版仅能在当前页面排练。编辑器里的格子表示透明区域，不会出现在悬浮窗口。</p><p>星澜 · 仅限个人非商业使用。原案 ZipZipPipe，模型 Sonata1015，渲染使用 LangCore。源码及许可随安装包提供。</p><div class="row"><button id="clearAudio">清除语音缓存</button><button id="ok" class="primary">知道了</button></div>')
  $('ok').onclick=()=>modal.close()
  $('clearAudio').onclick=async()=>{
   if(!confirm('清空当前设备上的预合成缓存？台本会保留。'))return
@@ -278,7 +296,7 @@ function help(){
 async function launch(){
  if(!ready)return toast('正在载入角色，请稍候。')
  if(!lines.some(x=>x.trim()))return toast('请先输入台词')
- if(nextIndex(lines,next)===lines.length)restart()
+ if(nextIndex(lines,next,sid===HOST)===lines.length)restart()
  if(!api){
   body.classList.add('rehearse')
   return
@@ -291,13 +309,14 @@ function editor(){
  recover()
  if(!api)$('float').querySelector('span').textContent='排练模式'
  document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=ICONS[el.dataset.i])
- $('voice').replaceChildren(...(api?[[12,'清澈 · 普通话'],[3,'轻快 · 普通话'],[24,'沉静 · 普通话']]:[[0,'小雅 · 网页试听']]).map(([id,label])=>new Option(label,id)))
+ $('voice').replaceChildren(...(api?[[HOST,'星澜 · 自然主持（离线）'],[12,'清澈 · 普通话'],[3,'轻快 · 普通话'],[24,'沉静 · 普通话']]:[[0,'小雅 · 网页试听']]).map(([id,label])=>new Option(label,id)))
  $('voice').value=String(sid)
  $('rate').value=String(speed);$('speed').textContent=speed.toFixed(2)+' ×'
- $('voice').onchange=e=>{sid=+e.target.value;invalidate(true);restart()}
- $('rate').oninput=e=>{speed=+e.target.value;$('speed').textContent=speed.toFixed(2)+' ×';invalidate(true);restart()}
+ $('voice').onchange=e=>{sid=+e.target.value;invalidate(true);restart();restoreReady()}
+ $('rate').oninput=e=>{speed=+e.target.value;$('speed').textContent=speed.toFixed(2)+' ×';invalidate(true);restart();restoreReady()}
  for(const name of ['next','reset','replay','pause','stop'])$(name).onclick=()=>action(name)
  $('test').onclick=()=>play(selected)
+ $('retake').onclick=()=>play(selected,false,true)
  $('warm').onclick=warm
  $('float').onclick=launch
  $('add').onclick=()=>{change([...lines,''],lines.length)}
@@ -351,7 +370,7 @@ function editor(){
  api?.onKeys(keys=>{working=keys.length>0})
  api?.onSize(h=>{size=h;persist()})
  window.addEventListener('resize',()=>$('cards').querySelectorAll('textarea').forEach(resizeText))
- render();actor()
+ render();actor();restoreReady()
 }
 if(floating)overlay()
 else editor()
