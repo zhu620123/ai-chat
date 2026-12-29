@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>星澜 Astra · 虚拟主持台</title>
+<meta name="theme-color" content="#425ed4">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sky"></div><div id="stars"></div>
+<div id="slide" inert></div><div id="slideTap"></div>
+<div id="pages" class="glass">
+ <button id="pageBack" data-i="chevron-left" aria-label="上一页"></button>
+ <button id="pageNumber" data-panel="deck" title="演示设置"></button>
+ <button id="pageNext" data-i="chevron-right" aria-label="下一页"></button>
+ <button id="leaveDeck" data-i="x" aria-label="退出演示"></button>
+</div>
+<canvas id="actor" aria-label="星澜，银发紫瞳的白龙主持人，可拖动和缩放"></canvas>
+<div id="loading">星澜准备中…</div>
+<header>
+ <div class="brand">
+ <svg viewBox="0 0 64 64" width="56" height="56" fill="currentColor" aria-hidden="true">
+ <path d="M31 2C34 21 36 26 50 29C36 32 34 36 31 55C28 36 26 32 12 29C26 26 28 21 31 2Z"/>
+ <path d="M48 3Q49 11 55 12Q49 13 48 21Q47 13 41 12Q47 11 48 3M14 43Q15 51 22 52Q15 53 14 61Q13 53 6 52Q13 51 14 43"/>
+ <ellipse cx="32" cy="32" rx="34" ry="11" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(-34 32 32)"/>
+ <path d="M8 34C5 19 17 9 25 9Q9 16 8 34M55 29C57 44 47 55 36 55Q52 48 55 29"/>
+ </svg>
+ <div><h1>星澜</h1><small>ASTRA</small></div>
+ </div>
+ <div class="status"><i></i><span id="status">待机中</span></div>
+ <div class="top">
+  <button class="glass" id="clean" title="纯净模式 (H)" aria-label="纯净模式"><span data-i="eye-off"></span><b>纯净模式</b></button>
+  <button class="glass" id="full" title="全屏" aria-label="全屏" data-i="maximize"></button>
+  <button class="glass" data-panel="settings" title="设置" aria-label="设置" data-i="settings"></button>
+ </div>
+</header>
+<aside class="glass" aria-label="镜头">
+ <button id="plus" title="放大" aria-label="放大" data-i="plus"></button>
+ <button id="reset" title="重置位置与缩放" aria-label="重置位置与缩放" data-i="scan"></button>
+ <button id="minus" title="缩小" aria-label="缩小" data-i="minus"></button>
+</aside>
+<div id="effect" aria-hidden="true"></div>
+<div id="subtitle" hidden></div>
+<section class="panel" hidden><div class="title"><h2></h2><button aria-label="关闭" id="close" data-i="x"></button></div><div id="content"></div></section>
+<div id="toast" role="status" hidden></div>
+<footer>
+ <button id="intro"><span data-i="play"></span><span>播放开场白</span></button>
+ <div id="transport" hidden>
+ <button id="prevLine" title="上一句" aria-label="上一句" data-i="step-back"></button>
+ <span id="position"></span>
+ <button id="nextLine" title="下一句" aria-label="下一句" data-i="step-forward"></button>
+ <button id="stopLine" aria-label="停止朗读" title="停止朗读" data-i="square"></button>
+ </div>
+ <nav aria-label="主持工具">
+ <button data-panel="expression"><span data-i="smile"></span>表情</button>
+ <button data-panel="action"><span data-i="drama"></span>动作</button>
+ <button data-panel="interact"><span data-i="hand-heart"></span>互动</button>
+ <button id="read" aria-label="朗读"><span data-i="play"></span><b>朗读</b></button>
+ <button data-panel="script"><span data-i="scroll-text"></span>台本</button>
+ <button id="deckButton"><span data-i="presentation"></span>PPT</button>
+ <button data-panel="more"><span data-i="ellipsis"></span>更多</button>
+ </nav>
+</footer>
+<input type="file" accept="image/*" hidden id="choosePic">
+<input type="file" accept="audio/*" hidden id="chooseAudio">
+<input type="file" accept=".pptx" hidden id="chooseDeck">
+<input type="file" accept=".txt,text/plain" hidden id="chooseText">
+<video muted playsinline hidden></video>
+<script src="app.js"></script></body></html>

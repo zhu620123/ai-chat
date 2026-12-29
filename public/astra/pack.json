@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "id": "astra",
+  "order": 100,
+  "accent": "#7351AB",
+  "assetBase": ".",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.125,
+      "offsetY": 6
+    },
+    "collarTop": 0.3003472222222222,
+    "lashBend": true,
+    "eyeGaze": {
+      "irisX": 6.4,
+      "irisUpY": 2.8,
+      "irisDownY": 3.9,
+      "pupilX": 6.4,
+      "pupilUpY": 2.8,
+      "pupilDownY": 3.9,
+      "highlightMainX": 6.8,
+      "highlightMainY": 3.4,
+      "highlightSubX": 6.2,
+      "highlightSubY": 3.1
+    }
+  },
+  "license": "Non-commercial · See LICENSE.md",
+  "expressions": [
+    {
+      "id": "poise",
+      "name": "Poised",
+      "nameZh": "清冷",
+      "accent": "#7253AD",
+      "description": "平静地注视对方，略微收住笑意。",
+      "params": {
+        "ParamEyeLOpen": 0.94,
+        "ParamEyeROpen": 0.94,
+        "ParamBrowLAngle": -0.12,
+        "ParamBrowRAngle": -0.12,
+        "ParamBrowLY": 0.035,
+        "ParamBrowRY": 0.035,
+        "ParamMouthForm": -0.2,
+        "ParamMouthPress": 0.2,
+        "ParamCheek": 0.08
+      }
+    },
+    {
+      "id": "listen",
+      "name": "Eyes closed",
+      "nameZh": "保持闭眼",
+      "accent": "#70519B",
+      "description": "闭目静听，可检查侧脸和低头时的眼线。",
+      "params": {
+        "ParamEyeLOpen": 0,
+        "ParamEyeROpen": 0,
+        "ParamEyeLSmile": 0,
+        "ParamEyeRSmile": 0,
+        "ParamBrowLY": -0.07,
+        "ParamBrowRY": -0.07,
+        "ParamMouthForm": 0.02,
+        "ParamCheek": 0.12
+      }
+    }
+  ],
+  "i18n": {
+    "zh-CN": {
+      "name": "GPT 娘",
+      "studioTitle": "GPT 娘 Studio",
+      "tagline": "银白龙姬",
+      "featureHint": "发丝、流苏与龙尾随动作轻摆",
+      "keywords": "GPT GPT娘 银龙 白龙 龙姬"
+    },
+    "zh-TW": {
+      "name": "GPT 娘",
+      "studioTitle": "GPT 娘 Studio",
+      "tagline": "銀白龍姬",
+      "featureHint": "髮絲、流蘇與龍尾隨動作輕擺",
+      "keywords": "GPT GPT娘 銀龍 白龍 龍姬"
+    },
+    "en": {
+      "name": "GPT",
+      "studioTitle": "GPT Studio",
+      "tagline": "Silver dragon",
+      "featureHint": "Her hair, tassel and tail sway with each movement.",
+      "keywords": "GPT silver dragon"
+    },
+    "ja": {
+      "name": "GPT ちゃん",
+      "studioTitle": "GPT Studio",
+      "tagline": "白銀の竜姫",
+      "featureHint": "髪と房飾り、竜の尾が揺れます",
+      "keywords": "GPT 銀竜 白竜 竜姫"
+    },
+    "ko": {
+      "name": "GPT",
+      "studioTitle": "GPT Studio",
+      "tagline": "은빛 용의 공주",
+      "featureHint": "머리카락과 술 장식, 꼬리가 가볍게 흔들려요.",
+      "keywords": "GPT 은룡 백룡"
+    }
+  }
+}

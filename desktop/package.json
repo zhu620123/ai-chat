@@ -1,0 +1,7 @@
+{
+ "name":"astra-host",
+ "productName":"星澜悬浮主持",
+ "version":"3.0.0",
+ "main":"main.cjs",
+ "license":"AGPL-3.0-only"
+}

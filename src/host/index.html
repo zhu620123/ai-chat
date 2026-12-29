@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; object-src 'none';base-uri 'none'">
+<title>星澜 · 悬浮主持台</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="host.css"></head>
+<body>
+<header>
+ <div class="identity"><svg viewBox="0 0 48 48" width="40" height="40" fill="currentColor"><path d="M22 1C24 17 26 20 39 22C26 24 24 27 22 43C20 27 18 24 5 22C18 20 20 17 22 1M36 1Q37 8 42 8Q37 9 36 16Q35 9 30 8Q35 8 36 1"/><ellipse cx="24" cy="24" rx="26" ry="9" fill="none" stroke="currentColor" stroke-width="1.65" transform="rotate(-35 24 24)"/></svg><strong>星澜</strong><span>悬浮主持台</span></div>
+ <div class="tools">
+  <button id="info" title="使用说明" aria-label="使用说明" data-i="circle-help"></button>
+  <button id="load"><i data-i="file-input"></i>导入</button>
+  <button id="save"><i data-i="download"></i>保存台本</button>
+  <button id="float" class="primary"><i data-i="picture-in-picture-2"></i><span>悬浮到桌面</span></button>
+ </div>
+</header>
+<main>
+ <section class="script">
+  <div class="heading"><h1>分段台本</h1><small id="count"></small><button id="paste" class="link"><i data-i="clipboard-paste"></i>整篇粘贴</button></div>
+  <div id="cards"></div>
+  <div class="tail"><button id="add"><i data-i="plus"></i>添加一段</button><button id="tags" class="link"><i data-i="smile-plus"></i>插入动作</button></div>
+ </section>
+ <section class="side">
+  <div class="frame">
+   <div class="stage"><canvas id="actor" aria-label="点击星澜朗读下一段"></canvas><span class="badge"><b></b><span id="badge">载入中</span></span><div class="scale"><button id="larger" aria-label="放大" data-i="plus"></button><button id="smaller" aria-label="缩小" data-i="minus"></button></div></div>
+   <div class="sound">
+    <div class="head"><h2>声音</h2><button id="test" class="link"><i data-i="headphones"></i>试听</button></div>
+    <select aria-label="选择音色" id="voice"></select>
+    <label>语速<input type="range" id="rate" min=".8" max="1.25" step=".05"><output id="speed"></output></label>
+    <button id="warm"><i data-i="audio-waveform"></i><span>提前合成全部</span></button>
+    <div class="hint" id="warmHint">提前合成后，现场点击就能播。</div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>
+ <div class="current"><div><strong id="status">下一段</strong><span id="saved"></span></div><p id="summary"></p></div>
+ <div class="transport">
+  <button class="plain" id="reset" title="回到第一段" aria-label="回到第一段" data-i="rotate-ccw"></button>
+  <button class="plain" id="replay" title="重播上一段 F7" aria-label="重播上一段" data-i="step-back"></button>
+  <button id="pause" title="暂停或继续 F9" aria-label="暂停或继续" data-i="pause"></button>
+  <button id="stop" title="停止语音" aria-label="停止语音" data-i="square"></button>
+  <button class="primary" id="next"><i data-i="play"></i><span>播放下一段</span><kbd>F8</kbd></button>
+ </div>
+</footer>
+<input type="file" id="file" accept=".txt,text/plain" hidden>
+<button id="leave">退出排练</button><div id="toast" hidden role="status"></div>
+<dialog id="popup"><div class="head"><h2></h2><button id="close" aria-label="关闭" data-i="x"></button></div><div id="body"></div></dialog>
+<script src="host.js"></script>
+</body></html>
