@@ -4,7 +4,7 @@
 
 **[下载 Windows 免安装包](https://github.com/zhu620123/ai-chat/releases/download/v3.0.0/Astra-Host-Windows.zip)** · [发行说明与校验文件](https://github.com/zhu620123/ai-chat/releases/tag/v3.0.0) · [使用指南](desktop/Guide.txt) · [桌面版构建](desktop/BUILD.md)
 
-Windows 10/11 x64，约 493 MB。安装包未签名。请完整解压并保留所有文件，双击 `Astra.exe`。GitHub 自动生成的 Source code 压缩包只包含源码和项目资源。
+Windows 10/11 x64，约 508 MiB。安装包未签名。请完整解压并保留所有文件，双击 `Astra.exe`。GitHub 自动生成的 Source code 压缩包只包含源码和项目资源。
 
 角色原案 [ZipZipPipe](https://www.pixiv.net/artworks/148186519)，模型 [Sonata1015](https://github.com/Sonata1015/aigirls-live2d-usmodels/tree/main/characters/astra)。[角色许可](public/astra/LICENSE.md)要求保留署名，仅限个人非商业使用。[AGPL-3.0](vendor/LICENSE) 适用于程序代码。
 
